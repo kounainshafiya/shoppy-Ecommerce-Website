@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wishlist - Shoppy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Shoppy 🛒</div>
+       <button id="darkBtn">🌙</button>
+</header>
+
+
+<section class="cart-page">
+
+<h1>Your Wishlist ❤️</h1>
+
+<button class="clear-wishlist-btn"
+onclick="localStorage.removeItem('wishlist'); location.reload();">
+🗑️ Clear Wishlist
+</button>
+<div id="wishlistItems">
+    <p>No products added yet.</p>
+</div>
+
+</section>
+
+
+
+<script>
+
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+let output = "";
+
+wishlist.forEach(function(item){
+
+output += `
+<div style="padding:20px;text-align:center;border-bottom:1px solid #ddd;">
+
+<img src="${item.image}" width="150">
+
+<h3>${item.name}</h3>
+
+<p>₹${item.price}</p>
+
+</div>
+`;
+
+});
+
+document.getElementById("wishlistItems").innerHTML = output;
+
+</script>
+</body>
+</html>

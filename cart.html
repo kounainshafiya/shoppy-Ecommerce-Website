@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart - Shoppy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Shoppy 🛒</div>
+</header>
+
+<section class="cart-page">
+
+   <h1>Your Cart 🛒</h1>
+
+<button class="clear-cart-btn"
+onclick="
+localStorage.removeItem('cart');
+localStorage.removeItem('discount');
+location.reload();
+">
+    🗑️ Clear Cart
+</button>
+
+<br><br>
+    <div id="cartItems">
+        <p>Your cart is empty.</p>
+    </div>
+<br>
+<h3>Apply Coupon</h3>
+
+<input type="text" id="coupon" placeholder="Enter Coupon Code">
+
+<button onclick="applyCoupon()" class="coupon-btn">
+    Apply Coupon
+</button>
+
+<p id="couponMsg"></p>
+    <h2 id="total">Total: ₹0</h2>
+
+
+<br>
+
+<a href="index.html">
+    <button class="continue-btn">
+        🛍️ Continue Shopping
+    </button>
+</a>
+
+<a href="order.html">
+    <button class="checkout-btn">
+        💳 Proceed to Checkout
+    </button>
+</a>
+
+</section>
+
+
+
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function displayCart(){
+
+    let output = "";
+    let total = 0;
+
+    if(cart.length === 0){
+        document.getElementById("cartItems").innerHTML = "<p>Your cart is empty.</p>";
+        let discount = Number(localStorage.getItem("discount")) || 0;
+
+let finalTotal = total - discount;
+
+document.getElementById("total").innerHTML =
+"Total: ₹" + total +
+"<br><br>" +
+"Discount: ₹" + discount +
+"<br><br>" +
+"<strong>Payable: ₹" + finalTotal + "</strong>";
+        return;
+    }
+
+    cart.forEach(function(item,index){
+
+        total += item.price * item.quantity;
+
+        output += `
+        <div style="padding:20px;border-bottom:1px solid #ddd;">
+            <img src="${item.image}" width="120"><br><br>
+
+            <h3>${item.name}</h3>
+
+            <p>Price: ₹${item.price}</p>
+
+            <button
+onclick="decreaseQty(${index})"
+style="background:red;color:white;border:none;padding:8px 12px;border-radius:5px;cursor:pointer;">
+➖
+</button>
+
+<strong style="margin:0 15px;font-size:20px;">
+${item.quantity}
+</strong>
+
+<button
+onclick="increaseQty(${index})"
+style="background:green;color:white;border:none;padding:8px 12px;border-radius:5px;cursor:pointer;">
+➕
+</button>
+
+<br><br>
+
+<button
+onclick="removeItem(${index})"
+style="background:#ff5722;color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;">
+❌ Remove
+</button>
+        </div>
+        `;
+    });
+
+    document.getElementById("cartItems").innerHTML = output;
+
+   let discount = Number(localStorage.getItem("discount")) || 0;
+
+let finalTotal = total - discount;
+
+document.getElementById("total").innerHTML =
+"Total: ₹" + total +
+"<br>Discount: ₹" + discount +
+"<br><strong>Payable: ₹" + finalTotal + "</strong>";
+}
+
+function increaseQty(index){
+
+    cart[index].quantity++;
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    displayCart();
+
+}
+
+function decreaseQty(index){
+
+    if(cart[index].quantity > 1){
+        cart[index].quantity--;
+    }else{
+        cart.splice(index,1);
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    displayCart();
+
+}
+
+function removeItem(index){
+
+    cart.splice(index,1);
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    displayCart();
+
+}
+
+function applyCoupon(){
+
+    let code = document.getElementById("coupon").value;
+
+    let total = 0;
+
+    cart.forEach(function(item){
+        total += item.price * item.quantity;
+    });
+
+    if(code === "SAVE10"){
+
+        let discount = total * 0.10;
+
+        localStorage.setItem("discount", discount);
+
+        document.getElementById("couponMsg").innerHTML =
+        "✅ Coupon Applied! 10% Discount";
+
+        displayCart();
+
+    }else{
+
+        localStorage.setItem("discount",0);
+
+        document.getElementById("couponMsg").innerHTML =
+        "❌ Invalid Coupon";
+
+    }
+
+}
+
+// 👇 Keep this at the end
+
+
+displayCart();
+
+
+<footer>
+
+<div class="footer-container">
+
+<div>
+<h2>Shoppy 🛒</h2>
+<p>Your trusted online shopping experience.</p>
+</div>
+
+
+<div>
+<h3>Quick Links</h3>
+<a href="index.html">Home</a>
+<a href="cart.html">Cart</a>
+<a href="wishlist.html">Wishlist</a>
+<a href="orders.html">Orders</a>
+</div>
+
+
+<div>
+<h3>Contact</h3>
+<p>📧 support@shoppy.com</p>
+<p>📞 +91 9876543210</p>
+</div>
+
+</div>
+
+
+<p class="copyright">
+©️ 2026 Shoppy | Developed by Kounain Shafiya
+</p>
+
+</footer>
+</script>
+</body>
+</html>

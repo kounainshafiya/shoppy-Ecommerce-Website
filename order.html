@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Order Now | Shoppy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+
+<h1>Shoppy 🛒</h1>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="index.html#products">Products</a>
+    <a href="cart.html">Cart</a>
+    <a href="wishlist.html">Wishlist</a>
+</nav>
+
+</header>
+
+<section class="order-page">
+
+<h1>Place Your Order</h1>
+
+<h2>🧾 Order Summary</h2>
+
+<div id="orderSummary"></div>
+
+<h2 id="finalBill"></h2>
+
+<form id="orderForm">
+   
+
+
+
+<label>Full Name</label><br>
+<input type="text" placeholder="Enter your name" required><br><br>
+
+<label>Email</label><br>
+<input type="email" placeholder="Enter your email" required><br><br>
+
+<label>Phone Number</label><br>
+<input type="tel" placeholder="Enter your phone number" required><br><br>
+
+<label>Delivery Address</label><br>
+<textarea rows="4" placeholder="Enter your address" required></textarea><br><br>
+
+<label>Payment Method</label><br>
+
+<select required>
+    <option>Cash on Delivery</option>
+    <option>Credit Card</option>
+    <option>Debit Card</option>
+    <option>UPI</option>
+</select>
+
+<br><br>
+
+<button type="submit" class="order-btn">
+    🛍️ Place Order
+</button>
+<p id="successMsg" class="success-message">
+    ✅ Order Confirmed Successfully!
+</p>
+</form>
+
+</section>
+
+<footer>
+
+<p>© 2026 Shoppy | Developed by Kounain Shafiya</p>
+
+</footer>
+
+<script>
+
+
+document.getElementById("orderForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    document.getElementById("successMsg").style.display = "block";
+
+    setTimeout(function(){
+        window.location.href = "index.html";
+    }, 2000);
+
+});
+</script>
+
+
+
+</body>
+
+</html>
